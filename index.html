@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KnQ Electronics n Tools — Toko Elektronik Serba Ada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="KnQ Electronics n Tools oleh Firyal. Toko elektronik serba ada: HP, laptop, audio, aksesori, dan peralatan—dengan keranjang belanja dan checkout." />
+</head>
+<body>
+  <audio id="bg-audio" src="assets/audio/background.wav" loop preload="auto"></audio>
+
+  <header class="nav glass">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo">KnQ</div>
+        <div class="brand-text">
+          <strong>KnQ Electronics n Tools</strong>
+          <small>by Firyal</small>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button id="audioToggle" class="btn ghost">🎵 Putar Backsound</button>
+        <button id="cartBtn" class="btn primary">🛒 Keranjang <span id="cartCount" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / SLIDER -->
+    <section class="hero">
+      <div class="slider" id="slider">
+        <div class="slides">
+          <img src="assets/img/slide1.svg" alt="Slide 1">
+          <img src="assets/img/slide2.svg" alt="Slide 2">
+          <img src="assets/img/slide3.svg" alt="Slide 3">
+        </div>
+        <button class="slide-control prev" aria-label="Sebelumnya">‹</button>
+        <button class="slide-control next" aria-label="Berikutnya">›</button>
+        <div class="dots" id="sliderDots"></div>
+      </div>
+      <div class="hero-float glass lift">
+        <h1>Toko Elektronik Serba Ada</h1>
+        <p>Semua kebutuhan gadget dan peralatan elektronikmu, tersedia dengan harga bersahabat, kualitas pilihan, dan pengiriman cepat.</p>
+        <a href="#produk" class="btn primary">Jelajahi Produk</a>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features container">
+      <div class="feature">
+        <div class="icon">⚡</div>
+        <h3>Cepat</h3>
+        <p>Checkout kilat, proses ringkas, dan konfirmasi instan.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🛡️</div>
+        <h3>Aman</h3>
+        <p>Transaksi aman, data tersimpan lokal di perangkatmu.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">💸</div>
+        <h3>Hemat</h3>
+        <p>Promo rutin, paket bundling, dan garansi resmi.</p>
+      </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section class="products container" id="produk">
+      <div class="section-head">
+        <h2>Produk Pilihan</h2>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Cari produk..." />
+        </div>
+      </div>
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <!-- CHECKOUT SECTION -->
+    <section class="checkout container" id="checkout">
+      <h2>Checkout</h2>
+      <form id="checkoutForm" class="card">
+        <div class="row">
+          <label>Nama Lengkap
+            <input type="text" name="name" placeholder="Nama kamu" required />
+          </label>
+          <label>Email
+            <input type="email" name="email" placeholder="email@contoh.com" required />
+          </label>
+        </div>
+        <label>Alamat Pengiriman
+          <textarea name="address" placeholder="Jalan, RT/RW, Kel/Desa, Kecamatan, Kota/Kab, Kode Pos" required></textarea>
+        </label>
+        <div class="row">
+          <label>Metode Pembayaran
+            <select name="payment" required>
+              <option value="transfer">Transfer Bank</option>
+              <option value="ewallet">E-Wallet</option>
+              <option value="cod">COD (Bayar di Tempat)</option>
+            </select>
+          </label>
+          <label>Catatan
+            <input type="text" name="note" placeholder="(opsional)"/>
+          </label>
+        </div>
+        <div class="checkout-summary">
+          <div>
+            <strong>Ringkasan</strong>
+            <div id="checkoutItems"></div>
+          </div>
+          <div class="price">
+            <div>Total:</div>
+            <div id="checkoutTotal" class="money">Rp0</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="backToShop">← Kembali Belanja</button>
+          <button type="submit" class="btn primary">Selesaikan Pesanan</button>
+        </div>
+      </form>
+      <div id="orderSuccess" class="success hidden">
+        <h3>🎉 Pesanan Berhasil!</h3>
+        <p>Terima kasih telah berbelanja di <strong>KnQ Electronics n Tools</strong>.
+        Nomor pesananmu: <span id="orderId"></span></p>
+        <button class="btn" id="continueShopping">Lanjut Belanja</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <strong>Keranjang</strong>
+      <button id="closeCart" class="icon-btn" aria-label="Tutup">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="row">
+        <span>Subtotal</span>
+        <strong id="cartTotal" class="money">Rp0</strong>
+      </div>
+      <button id="goCheckout" class="btn primary">Checkout</button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> KnQ Electronics n Tools — Dimiliki oleh Firyal.</p>
+      <div class="links">
+        <a href="#produk">Produk</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#" id="toTop">Kembali ke Atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
